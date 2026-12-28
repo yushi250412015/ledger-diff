@@ -77,6 +77,12 @@ Check the [build results](https://github.com/yushi250412015/ledger-diff/actions)
 for the tested revision. All examples are synthetic.
 AI assistance was used for design, implementation, test cases and documentation.
 
+The [permutation oracle](oracle_wbtest.mbt) independently enumerates 2,030,545
+pairings across 22,251 pairs of sorted multisets of sizes 1–5 over
+{−3, −1, 0, 1, 4} cents. It checks both totals and replays the two witnesses.
+This finite check isolates the endpoint calculation. Separate CSV tests cover
+unsorted inputs, identical amounts, refunds, uneven counts and malformed rows.
+
 ## License
 
 [MIT](LICENSE)

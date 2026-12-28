@@ -119,7 +119,7 @@ fn endpoint(left : Array[Entry], right : Array[Entry], reverse : Bool) -> Endpoi
 /// admissible. Check those assumptions before using an endpoint.
 pub fn reconcile(orders : String, payments : String) -> Result[Array[Group], String] {
   let ids : Array[String] = []
-  let groups : Map[String, Bucket] = {}
+  let groups : Map[String, Bucket] = Map([])
   match ingest(orders, "orders", ids, groups) {
     Some(msg) => return Err(msg)
     None => ()
