@@ -3,7 +3,7 @@
 fn samples(size : Int) -> Array[Array[Entry]] {
   let amounts = [-3L, -1L, 0L, 1L, 4L]
   let out : Array[Array[Entry]] = []
-  fn extend(prefix : Array[Entry], start : Int) -> Unit {
+  fn grow_sample(prefix : Array[Entry], start : Int) -> Unit {
     if prefix.length() == size {
       out.push(prefix)
       return
@@ -11,10 +11,10 @@ fn samples(size : Int) -> Array[Array[Entry]] {
     for i in start..<amounts.length() {
       let next = prefix.copy()
       next.push({ record: next.length() + 1, cents: amounts[i] })
-      extend(next, i)
+      grow_sample(next, i)
     }
   }
-  extend([], 0)
+  grow_sample([], 0)
   out
 }
 
